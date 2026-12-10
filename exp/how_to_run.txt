@@ -1,0 +1,39 @@
+HOW TO RUN
+
+1. Install Ruby (version 3.3 or newer)
+   - Windows: download RubyInstaller from https://rubyinstaller.org and run it
+   - macOS:   brew install ruby
+   - Linux:   sudo apt-get install ruby-full
+   Check it worked: ruby -version
+
+2. Open a terminal in the folder with rpg.rb and quiz.rb
+
+3. Run one of them:
+   ruby rpg.rb
+   ruby quiz.rb
+
+4. Done. To quit early, press Ctrl-D (on Windows: Ctrl-Z, then Enter).
+
+
+HOW TO PLAY
+
+rpg.rb   Type 1 to attack or 2 to heal. Beat the Goblin, Skeleton and Orc.
+quiz.rb  Type the next stage number (1 to 5). A negative number resets to 0.
+
+
+RESULTS
+
+RPG (10 of 10 tests passed)
+- Normal play ends in "Victory!" or "Game over!", and HP never goes below 0.
+- Dead characters can't attack or be attacked, but nothing says why.
+- Bad menu input (3, blank, "attack") prints "Invalid option" and the enemy skips its turn.
+- Healing at full HP is still allowed, even though it does nothing.
+- No history of actions is kept.
+
+Quiz (22 of 22 checks passed)
+- Only the next stage is accepted. Skips, repeats, steps back and going past 5 are refused.
+- Junk input (abc, blank, 2.5) is refused without crashing, but with no message.
+- Surprise: " 2 ", "0x2" (hex) and "0b10" (binary) are all accepted as 2.
+- No history of stage changes is kept.
+- Raising the last stage to 6 in one place but not the display gave no warning;
+  the display just showed no current stage.
