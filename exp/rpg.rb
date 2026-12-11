@@ -4,7 +4,7 @@
 # Shared by every character: taking damage and checking if still alive.
 module Damageable
   def take_damage(amount)
-    @health = [@health - amount, 0].max # HP can't go below 0
+    @health = [@health - amount, 0].max
   end
 
   def alive?
@@ -81,14 +81,14 @@ class Game
       print "> "
 
       input = gets
-      return exit_game if input.nil? # end of input (Ctrl-D)
+      return exit_game if input.nil?
 
       case input.chomp
       when "1" then @player.attack(enemy)
       when "2" then @player.heal(15)
       else
         puts "Invalid option"
-        next # enemy does not get a turn
+        next
       end
 
       enemy.attack(@player)
